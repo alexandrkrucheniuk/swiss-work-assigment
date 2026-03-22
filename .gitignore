@@ -8,8 +8,10 @@
 
 # Node
 /node_modules
-npm-debug.log
+npm-debug.log*
 yarn-error.log
+pnpm-debug.log*
+yarn-debug.log*
 
 # IDEs and editors
 .idea/
@@ -38,6 +40,18 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+
+# Cypress (generated on failed runs / video mode)
+/cypress/videos
+/cypress/screenshots
+/cypress/downloads
+
+# Local env / secrets (keep .env.example committed if you use one)
+.env
+.env.*.local
+
+# TypeScript incremental build info (if emitted at repo root)
+*.tsbuildinfo
 
 # System files
 .DS_Store

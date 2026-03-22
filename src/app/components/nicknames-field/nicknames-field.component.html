@@ -1,0 +1,35 @@
+<div class="nickname-editor-container" data-cy="nickname-editor">
+  @for (name of nicknames(); track $index) {
+    <div class="nickname-row" [attr.data-cy]="'nickname-row-' + $index">
+      <div class="nickname-field-block">
+        <mat-form-field appearance="outline" class="nickname-field" [attr.data-cy]="'nickname-field-' + $index">
+          <mat-label>Nickname #{{ $index + 1 }}</mat-label>
+          <input
+            matInput
+            [ngModel]="name"
+            (ngModelChange)="updateValue($index, $event)"
+            placeholder="Enter nickname (must start with 'a')"
+            [attr.data-cy]="'input-nickname-' + $index">
+          @if (isTouched($index) && getStatus($index) === 'invalid') {
+            <mat-icon matSuffix class="status-icon status-icon-invalid" [attr.data-cy]="'nickname-status-invalid-' + $index">error</mat-icon>
+          }
+          @if (isTouched($index) && getStatus($index) === 'pending') {
+            <mat-icon matSuffix class="status-icon status-icon-pending" [attr.data-cy]="'nickname-status-pending-' + $index">hourglass_top</mat-icon>
+          }
+        </mat-form-field>
+        @if (isTouched($index) && getStatus($index) === 'invalid') {
+          <div class="nickname-error-text" [attr.data-cy]="'nickname-error-' + $index">Nickname must start with 'a'</div>
+        }
+      </div>
+
+      <button mat-icon-button color="warn" (click)="removeNickname($index)" type="button" class="delete-btn" [attr.data-cy]="'btn-remove-nickname-' + $index">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  }
+
+  <button mat-stroked-button color="primary" (click)="addNickname()" type="button" class="add-btn" data-cy="btn-add-nickname">
+    <mat-icon>add</mat-icon>
+    ADD NICKNAME
+  </button>
+</div>

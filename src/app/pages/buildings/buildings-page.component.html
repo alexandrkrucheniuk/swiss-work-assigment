@@ -1,0 +1,15 @@
+
+<div class="container" data-cy="buildings-page">
+  <h1 data-cy="buildings-title">Building Management System</h1>
+  <h3>Select a building to manage nicknames</h3>
+  <div class="building-grid" data-cy="building-grid">
+    @for (building of buildings(); track building.id) {
+      <app-building-item [building]="building"></app-building-item>
+    } @empty {
+      <div class="empty-state">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading buildings...</p>
+      </div>
+    }
+  </div>
+</div>

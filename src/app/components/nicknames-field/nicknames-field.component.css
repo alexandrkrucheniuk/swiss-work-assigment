@@ -1,0 +1,49 @@
+.nickname-editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.nickname-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nickname-field-block {
+  flex: 1;
+}
+
+.nickname-field {
+  width: 100%;
+}
+
+.nickname-error-text {
+  margin-top: -12px;
+  margin-left: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.status-icon {
+  opacity: 1;
+}
+
+.status-icon-invalid {
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.status-icon-pending {
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.delete-btn {
+  margin-top: 6px;
+}
+
+.add-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}

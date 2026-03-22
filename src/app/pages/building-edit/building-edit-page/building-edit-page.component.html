@@ -1,0 +1,45 @@
+<div class="edit-container" data-cy="building-edit-page">
+  @if (buildingModel().id) {
+    <mat-card appearance="raised" data-cy="building-edit-card">
+      <mat-card-header>
+        <mat-card-title data-cy="building-edit-title">Edit Building: {{ buildingModel().id }}</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content class="form-column">
+
+        <mat-form-field appearance="fill" data-cy="field-building-id">
+          <mat-label>Building ID</mat-label>
+          <input matInput [formField]="buildingForm.id" data-cy="input-building-id">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" data-cy="field-address">
+          <mat-label>Address</mat-label>
+          <input matInput [formField]="buildingForm.address" placeholder="Enter address" data-cy="input-address">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" data-cy="field-description">
+          <mat-label>Description</mat-label>
+          <textarea matInput [formField]="buildingForm.description" rows="4" data-cy="input-description"></textarea>
+        </mat-form-field>
+
+        <mat-divider></mat-divider>
+
+        <div class="nickname-section" data-cy="nickname-section">
+          <h3>Nicknames</h3>
+          <app-nicknames-field
+            [initialNicknames]="buildingModel().currentNicknames"
+            (nicknamesChange)="onNicknamesUpdate($event)"
+            (nicknamesValidityChange)="onNicknamesValidityUpdate($event)">
+          </app-nicknames-field>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button type="button" routerLink="/buildings" data-cy="btn-cancel">CANCEL</button>
+        <button mat-raised-button color="primary" [disabled]="buildingForm().invalid() || !allNicknamesValid()" (click)="onSave()" data-cy="btn-save">
+          SAVE CHANGES
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
