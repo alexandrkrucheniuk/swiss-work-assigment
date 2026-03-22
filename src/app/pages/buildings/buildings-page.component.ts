@@ -1,6 +1,7 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { BuildingItemComponent } from '../../components/building-item/building-item.component';
-import { Building, BuildingService } from '../../services/building/building.service';
+import { BuildingService } from '../../services/building/building.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
@@ -12,11 +13,10 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
   templateUrl: './buildings-page.component.html',
   styleUrl: './buildings-page.component.scss',
 })
-export class BuildingsPageComponent implements OnInit {
+export class BuildingsPageComponent {
   private readonly buildingService = inject(BuildingService);
-  readonly buildings = signal<Building[]>([]);
 
-  ngOnInit(): void {
-    this.buildingService.getBuildings().subscribe((buildings) => this.buildings.set(buildings));
-  }
+  readonly buildings = toSignal(this.buildingService.getBuildings(), {
+    initialValue: undefined,
+  });
 }

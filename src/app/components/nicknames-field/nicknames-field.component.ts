@@ -88,22 +88,22 @@ export class NicknamesFieldComponent {
     this.validationRunIds[index] = nextRunId;
 
     this.nicknameValidationService.isValidNickname(currentValue).subscribe((isValid) => {
-      if (this.validationRunIds[index] !== nextRunId) {
-        return;
-      }
-
-      this.validationState.update((list) => {
-        if (index >= list.length) {
-          return list;
+        if (this.validationRunIds[index] !== nextRunId) {
+          return;
         }
 
-        const next = [...list];
-        next[index] = isValid ? 'valid' : 'invalid';
-        return next;
-      });
+        this.validationState.update((list) => {
+          if (index >= list.length) {
+            return list;
+          }
 
-      this.emitNicknameValidity();
-    });
+          const next = [...list];
+          next[index] = isValid ? 'valid' : 'invalid';
+          return next;
+        });
+
+        this.emitNicknameValidity();
+      });
   }
 
   getStatus(index: number): 'pending' | 'valid' | 'invalid' {

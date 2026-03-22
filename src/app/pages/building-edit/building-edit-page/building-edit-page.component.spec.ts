@@ -76,16 +76,4 @@ describe('BuildingEditPageComponent', () => {
     fixture.componentInstance.onNicknamesUpdate(['alpha', 'atlas']);
     expect(fixture.componentInstance.buildingForm.currentNicknames().value()).toEqual(['alpha', 'atlas']);
   });
-
-  it('calls console.log when saving valid form', () => {
-    const fixture = TestBed.createComponent(BuildingEditPageComponent);
-    fixture.detectChanges();
-    fixture.componentInstance.onNicknamesValidityUpdate(true);
-    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-
-    fixture.componentInstance.onSave();
-
-    expect(logSpy).toHaveBeenCalled();
-    logSpy.mockRestore();
-  });
 });

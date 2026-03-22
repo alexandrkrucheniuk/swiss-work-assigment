@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Building } from '../../services/building/building.service';
+import { Building } from '../../models/building.model';
 import {
   MatCard,
   MatCardActions,

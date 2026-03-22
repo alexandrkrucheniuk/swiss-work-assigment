@@ -11,5 +11,6 @@ export const routes: Routes = [
     path: 'buildings/:id',
     loadComponent: () => import('./pages/building-edit/building-edit-page/building-edit-page.component')
       .then(m => m.BuildingEditPageComponent)
-  }
+  },
+  { path: '**', redirectTo: '/buildings'},
 ];

@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, FormField, required, disabled } from '@angular/forms/signals';
-import { Building, BuildingService } from '../../../services/building/building.service';
+import { Building } from '../../../models/building.model';
+import { BuildingService } from '../../../services/building/building.service';
 import {
   MatCard,
   MatCardActions,
@@ -59,14 +61,17 @@ export class BuildingEditPageComponent {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
-      this.buildingService.getBuildingById(id).subscribe((data) => {
-        if (data) {
-          this.buildingForm.id().value.set(data.id);
-          this.buildingForm.address().value.set(data.address);
-          this.buildingForm.description().value.set(data.description);
-          this.buildingForm.currentNicknames().value.set(data.currentNicknames);
-        }
-      });
+      this.buildingService
+        .getBuildingById(id)
+        .pipe(takeUntilDestroyed())
+        .subscribe((data) => {
+          if (data) {
+            this.buildingForm.id().value.set(data.id);
+            this.buildingForm.address().value.set(data.address);
+            this.buildingForm.description().value.set(data.description);
+            this.buildingForm.currentNicknames().value.set(data.currentNicknames);
+          }
+        });
     }
   }
 

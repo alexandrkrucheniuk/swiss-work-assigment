@@ -38,7 +38,9 @@ describe('BuildingsPageComponent', () => {
     const fixture = TestBed.createComponent(BuildingsPageComponent);
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.buildings().length).toBe(1);
-    expect(fixture.componentInstance.buildings()[0].id).toBe('30-st-mary-axe');
+    const buildings = fixture.componentInstance.buildings();
+    expect(buildings).toBeDefined();
+    expect(buildings!.length).toBe(1);
+    expect(buildings![0].id).toBe('30-st-mary-axe');
   });
 });
