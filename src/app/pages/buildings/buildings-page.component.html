@@ -8,11 +8,11 @@
         <p>Loading buildings...</p>
       </div>
     } @else {
-      @let list = buildings()!;
-      @if (list.length === 0) {
+      @let buildingList = buildings()!;
+      @if (buildingList.length === 0) {
         <p class="empty-catalog" data-cy="buildings-empty">No buildings available.</p>
       } @else {
-        @for (building of list; track building.id) {
+        @for (building of buildingList; track building.id) {
           <app-building-item [building]="building"></app-building-item>
         }
       }

@@ -51,7 +51,7 @@ describe('BuildingEditPageComponent', () => {
     const fixture = TestBed.createComponent(BuildingEditPageComponent);
     fixture.detectChanges();
 
-    fixture.componentInstance.onNicknamesValidityUpdate(false);
+    fixture.componentInstance.onNicknamesValidityChange(false);
     fixture.detectChanges();
 
     const saveButton = fixture.debugElement.query(By.css('button[mat-raised-button]')).nativeElement as HTMLButtonElement;
@@ -62,18 +62,18 @@ describe('BuildingEditPageComponent', () => {
     const fixture = TestBed.createComponent(BuildingEditPageComponent);
     fixture.detectChanges();
 
-    fixture.componentInstance.onNicknamesValidityUpdate(true);
+    fixture.componentInstance.onNicknamesValidityChange(true);
     fixture.detectChanges();
 
     const saveButton = fixture.debugElement.query(By.css('button[mat-raised-button]')).nativeElement as HTMLButtonElement;
     expect(saveButton.disabled).toBe(false);
   });
 
-  it('updates nickname form field when onNicknamesUpdate is called', () => {
+  it('updates nickname form field when onNicknamesChange is called', () => {
     const fixture = TestBed.createComponent(BuildingEditPageComponent);
     fixture.detectChanges();
 
-    fixture.componentInstance.onNicknamesUpdate(['alpha', 'atlas']);
+    fixture.componentInstance.onNicknamesChange(['alpha', 'atlas']);
     expect(fixture.componentInstance.buildingForm.currentNicknames().value()).toEqual(['alpha', 'atlas']);
   });
 });

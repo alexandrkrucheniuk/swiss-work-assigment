@@ -55,37 +55,37 @@ export class BuildingEditPageComponent {
     required(schemaPath.description, { message: 'Description is required' });
   });
 
-  readonly allNicknamesValid = signal<boolean>(true);
+  readonly nicknamesValid = signal(true);
 
   constructor() {
-    const id = this.route.snapshot.paramMap.get('id');
+    const buildingId = this.route.snapshot.paramMap.get('id');
 
-    if (id) {
+    if (buildingId) {
       this.buildingService
-        .getBuildingById(id)
+        .getBuildingById(buildingId)
         .pipe(takeUntilDestroyed())
-        .subscribe((data) => {
-          if (data) {
-            this.buildingForm.id().value.set(data.id);
-            this.buildingForm.address().value.set(data.address);
-            this.buildingForm.description().value.set(data.description);
-            this.buildingForm.currentNicknames().value.set(data.currentNicknames);
+        .subscribe((building) => {
+          if (building) {
+            this.buildingForm.id().value.set(building.id);
+            this.buildingForm.address().value.set(building.address);
+            this.buildingForm.description().value.set(building.description);
+            this.buildingForm.currentNicknames().value.set(building.currentNicknames);
           }
         });
     }
   }
 
-  onSave() {
+  onSave(): void {
     if (this.buildingForm().valid()) {
       console.log('Save', this.buildingForm().value());
     }
   }
 
-  onNicknamesUpdate(newNicknames: string[]) {
-    this.buildingForm.currentNicknames().value.set(newNicknames);
+  onNicknamesChange(nicknames: string[]): void {
+    this.buildingForm.currentNicknames().value.set(nicknames);
   }
 
-  onNicknamesValidityUpdate(isValid: boolean) {
-    this.allNicknamesValid.set(isValid);
+  onNicknamesValidityChange(isValid: boolean): void {
+    this.nicknamesValid.set(isValid);
   }
 }

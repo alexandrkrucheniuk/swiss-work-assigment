@@ -28,15 +28,15 @@
           <h3>Nicknames</h3>
           <app-nicknames-field
             [initialNicknames]="buildingModel().currentNicknames"
-            (nicknamesChange)="onNicknamesUpdate($event)"
-            (nicknamesValidityChange)="onNicknamesValidityUpdate($event)">
+            (nicknamesChange)="onNicknamesChange($event)"
+            (nicknamesValidityChange)="onNicknamesValidityChange($event)">
           </app-nicknames-field>
         </div>
       </mat-card-content>
 
       <mat-card-actions align="end">
         <button mat-button type="button" routerLink="/buildings" data-cy="btn-cancel">CANCEL</button>
-        <button mat-raised-button color="primary" [disabled]="buildingForm().invalid() || !allNicknamesValid()" (click)="onSave()" data-cy="btn-save">
+        <button mat-raised-button color="primary" [disabled]="buildingForm().invalid() || !nicknamesValid()" (click)="onSave()" data-cy="btn-save">
           SAVE CHANGES
         </button>
       </mat-card-actions>
