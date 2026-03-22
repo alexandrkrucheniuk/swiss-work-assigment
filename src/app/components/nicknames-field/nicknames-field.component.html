@@ -1,23 +1,23 @@
 <div class="nickname-editor-container" data-cy="nickname-editor">
-  @for (name of nicknames(); track $index) {
+  @for (row of nicknameRows(); track $index) {
     <div class="nickname-row" [attr.data-cy]="'nickname-row-' + $index">
       <div class="nickname-field-block">
         <mat-form-field appearance="outline" class="nickname-field" [attr.data-cy]="'nickname-field-' + $index">
           <mat-label>Nickname #{{ $index + 1 }}</mat-label>
           <input
             matInput
-            [ngModel]="name"
-            (ngModelChange)="updateValue($index, $event)"
+            [ngModel]="row.value"
+            (ngModelChange)="onNicknameChange($index, $event)"
             placeholder="Enter nickname (must start with 'a')"
             [attr.data-cy]="'input-nickname-' + $index">
-          @if (isTouched($index) && getStatus($index) === 'invalid') {
+          @if (row.touched && row.status === NicknameValidationStatus.INVALID) {
             <mat-icon matSuffix class="status-icon status-icon-invalid" [attr.data-cy]="'nickname-status-invalid-' + $index">error</mat-icon>
           }
-          @if (isTouched($index) && getStatus($index) === 'pending') {
+          @if (row.touched && row.status === NicknameValidationStatus.PENDING) {
             <mat-icon matSuffix class="status-icon status-icon-pending" [attr.data-cy]="'nickname-status-pending-' + $index">hourglass_top</mat-icon>
           }
         </mat-form-field>
-        @if (isTouched($index) && getStatus($index) === 'invalid') {
+        @if (row.touched && row.status === NicknameValidationStatus.INVALID) {
           <div class="nickname-error-text" [attr.data-cy]="'nickname-error-' + $index">Nickname must start with 'a'</div>
         }
       </div>

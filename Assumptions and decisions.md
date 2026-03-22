@@ -2,3 +2,5 @@
 2. Using more Angular Material design to skip HTML/CSS part
 3. Emulating async nickname validation by creating observer, added 500ms delay so it will be also visible.  
 4. Since cypress testing is widely used across real project, i've added it along with unit/component tests. 
+5. As unit test for nickname-field.component is used only there, suggested to keep it near component. in case global utils will be added to the project, they should be in src/app/utils/.
+6. 

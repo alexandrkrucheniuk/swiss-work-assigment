@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, FormField, required, disabled } from '@angular/forms/signals';
-import { Building } from '../../../models/building.model';
+import { Building } from '../../../models/building.types';
 import { BuildingService } from '../../../services/building/building.service';
 import {
   MatCard,

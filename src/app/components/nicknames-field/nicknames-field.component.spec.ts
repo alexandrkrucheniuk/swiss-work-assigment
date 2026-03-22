@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { NicknameValidationStatus } from '../../models/nickname-field.types';
 import { NicknamesFieldComponent } from './nicknames-field.component';
 
 async function whenNicknameValidationSettled(
@@ -9,7 +10,7 @@ async function whenNicknameValidationSettled(
 ): Promise<void> {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    if (component.getStatus(index) !== 'pending') {
+    if (component.nicknameRows()[index]?.status !== NicknameValidationStatus.PENDING) {
       return;
     }
     await new Promise((r) => setTimeout(r, 25));
@@ -50,11 +51,11 @@ describe('NicknamesFieldComponent', () => {
     fixture.detectChanges();
     await whenNicknameValidationSettled(component, 0);
 
-    component.updateValue(0, 'beta');
+    component.onNicknameChange(0, 'beta');
     await whenNicknameValidationSettled(component, 0);
     fixture.detectChanges();
 
-    expect(component.getStatus(0)).toBe('invalid');
+    expect(component.nicknameRows()[0]?.status).toBe(NicknameValidationStatus.INVALID);
     expect(validitySpy).toHaveBeenLastCalledWith(false);
   });
 
@@ -65,7 +66,7 @@ describe('NicknamesFieldComponent', () => {
     fixture.detectChanges();
 
     const errorNodes = fixture.debugElement.queryAll(By.css('.nickname-error-text'));
-    expect(fixture.componentInstance.isTouched(0)).toBe(false);
+    expect(fixture.componentInstance.nicknameRows()[0]?.touched).toBe(false);
     expect(errorNodes.length).toBe(0);
   });
 
@@ -77,10 +78,10 @@ describe('NicknamesFieldComponent', () => {
     fixture.detectChanges();
     await whenNicknameValidationSettled(component, 0);
 
-    component.updateValue(0, 'atlas');
+    component.onNicknameChange(0, 'atlas');
     await whenNicknameValidationSettled(component, 0);
 
-    expect(component.getStatus(0)).toBe('valid');
+    expect(component.nicknameRows()[0]?.status).toBe(NicknameValidationStatus.VALID);
   });
 
   it('marks row as touched after first input', () => {
@@ -89,10 +90,10 @@ describe('NicknamesFieldComponent', () => {
     fixture.detectChanges();
 
     component.addNickname();
-    expect(component.isTouched(0)).toBe(false);
+    expect(component.nicknameRows()[0]?.touched).toBe(false);
 
-    component.updateValue(0, 'beta');
-    expect(component.isTouched(0)).toBe(true);
+    component.onNicknameChange(0, 'beta');
+    expect(component.nicknameRows()[0]?.touched).toBe(true);
   });
 
   it('emits true validity for empty list', () => {

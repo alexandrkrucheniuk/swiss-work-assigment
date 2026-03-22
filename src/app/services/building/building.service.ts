@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import buildingsData from '../../../assets/data/buildings.json';
-import { Building } from '../../models/building.model';
+import { Building } from '../../models/building.types';
 
 @Injectable({ providedIn: 'root' })
 export class BuildingService {
